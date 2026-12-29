@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" x-data="app()" :class="{ 'dark': dark }" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Ignatiuss J, Computer Science graduate focused on Java, full-stack web development, and SQL.">
+  <meta name="author" content="Ignatiuss J">
+  <meta property="og:title" content="Ignatiuss J — Computer Science Engineer">
+  <meta property="og:description" content="Java, full-stack web development, and SQL projects.">
+  <meta property="og:type" content="website">
+  <title>Ignatiuss J - Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Manrope', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif']
+          },
+          colors: {
+            accent: '#ef5b32',
+            ink: '#17202a'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+    [x-cloak] { display: none !important; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(.97);
+      filter: blur(7px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1), filter .75s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; filter: none; }
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .reveal.in {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+      }
+    }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: #ef5b32;
+      transition: width .2s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+
+    .scroll-progress-fill { transition: width .15s ease-out; }
+
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(239,91,50,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239,91,50,.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .portrait-aura {
+      animation: portrait-aura 3.6s ease-in-out infinite;
+    }
+    .portrait-frame {
+      background: linear-gradient(120deg, #ef5b32, #ffd166, #fff1d6, #ef5b32);
+      background-size: 300% 300%;
+      animation: portrait-ring 7s ease-in-out infinite, portrait-glow 3.6s ease-in-out infinite;
+    }
+    @keyframes portrait-aura {
+      0%, 100% { opacity: .55; transform: scale(.96); }
+      50% { opacity: .95; transform: scale(1.05); }
+    }
+    @keyframes portrait-ring {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes portrait-glow {
+      0%, 100% { box-shadow: 0 0 28px rgba(239,91,50,.28); }
+      50% { box-shadow: 0 0 48px rgba(239,91,50,.48), 0 0 76px rgba(255,177,75,.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portrait-aura, .portrait-frame { animation: none; }
+      .portrait-frame { box-shadow: 0 0 32px rgba(239,91,50,.35); }
+    }
+
+    .card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .card:hover, .card:focus-within {
+      transform: translateY(-5px);
+      border-color: rgba(239,91,50,.45);
+      box-shadow: 0 20px 50px rgba(23,32,42,.12), 0 0 24px rgba(239,91,50,.12);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-progress-fill { transition: none; }
+      .card { transition: none; }
+      .card:hover, .card:focus-within { transform: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-[#f8f7f4] text-ink dark:bg-zinc-950 dark:text-zinc-100 antialiased">
+  <div aria-hidden="true" class="fixed inset-x-0 top-0 z-[60] h-1">
+    <div class="scroll-progress-fill h-full bg-gradient-to-r from-accent via-amber-300 to-accent"
+      :style="{ width: scrollProgress + '%' }"></div>
+  </div>
+  <header class="fixed inset-x-0 top-0 z-50 transition-all"
+    :class="sc ? 'bg-[#f8f7f4]/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200/70 dark:border-zinc-800' : ''">
+    <nav class="max-w-6xl mx-auto h-16 px-6 flex items-center justify-between" aria-label="Main navigation">
+      <a href="#hero" class="inline-flex items-center gap-2.5 font-display font-extrabold text-lg tracking-tight">
+        <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent text-white" aria-hidden="true">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/>
+          </svg>
+        </span>
+        <span>IGNATIUSS<span class="text-accent">.DEV</span></span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium" role="list">
+        <li><a href="#about" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-white" :class="s === 'about' ? 'active text-ink dark:text-white' : ''">About</a></li>
+        <li><a href="#education" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-white" :class="s === 'education' ? 'active text-ink dark:text-white' : ''">Education</a></li>
+        <li><a href="#projects" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-white" :class="s === 'projects' ? 'active text-ink dark:text-white' : ''">Projects</a></li>
+        <li><a href="#skills" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-white" :class="s === 'skills' ? 'active text-ink dark:text-white' : ''">Skills</a></li>
+        <li><a href="#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-white" :class="s === 'contact' ? 'active text-ink dark:text-white' : ''">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <button @click="dark = !dark" class="w-9 h-9 grid place-items-center rounded-full border border-zinc-300 dark:border-zinc-700" :aria-label="dark ? 'Use light mode' : 'Use dark mode'">
+          <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.36-6.36-.71.71M6.34 17.66l-.71.71m12.02 0-.71-.71M6.34 6.34l-.71-.71M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex bg-accent text-white text-sm font-semibold px-4 py-2.5 rounded-full hover:bg-[#d94a24] transition-colors">Let's talk</a>
+        <button @click="mm = !mm" class="md:hidden w-9 h-9 grid place-items-center rounded-full border border-zinc-300 dark:border-zinc-700" :aria-expanded="mm" aria-label="Toggle menu">
+          <svg x-show="!mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg x-show="mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div x-show="mm" x-cloak class="md:hidden bg-[#f8f7f4] dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 px-6 py-5">
+      <div class="flex flex-col gap-4 text-sm font-medium">
+        <a href="#about" @click="mm=false">About</a>
+        <a href="#education" @click="mm=false">Education</a>
+        <a href="#projects" @click="mm=false">Projects</a>
+        <a href="#skills" @click="mm=false">Skills</a>
+        <a href="#contact" @click="mm=false">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="min-h-screen flex items-center pt-16 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-6 py-20 md:py-24 w-full">
+        <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-14 items-center">
+          <div>
+            <p class="reveal text-xs font-bold uppercase tracking-[.22em] text-accent mb-5">Computer Science & Engineering Graduate</p>
+            <h1 class="reveal d1 font-display font-extrabold text-5xl sm:text-6xl lg:text-[5.25rem] leading-[.98] tracking-tight mb-7">
+              Building practical<br>digital solutions.
+            </h1>
+            <p class="reveal d2 text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mb-8">
+              I'm <strong class="text-ink dark:text-white">Ignatiuss J</strong>, a developer focused on Java, full-stack web development, and database-driven applications.
+            </p>
+            <div class="reveal d3 flex flex-wrap gap-3">
+              <a href="#projects" class="inline-flex items-center gap-2 bg-ink dark:bg-white text-white dark:text-ink font-semibold px-6 py-3.5 rounded-full hover:opacity-90 transition-opacity">
+                View projects
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center border border-zinc-300 dark:border-zinc-700 font-semibold px-6 py-3.5 rounded-full hover:border-accent hover:text-accent transition-colors">Get in touch</a>
+            </div>
+          </div>
+
+          <div class="reveal d2 relative">
+            <div aria-hidden="true" class="portrait-aura absolute -inset-6 rounded-full bg-accent/20 blur-2xl"></div>
+            <div class="relative w-full max-w-md ml-auto">
+              <div class="portrait-frame relative aspect-square rounded-full p-1">
+                <div class="relative h-full w-full rounded-full bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
+                  <img src="https://drive.google.com/uc?export=view&amp;id=1oJWinWFvyHhY82m8W44uNm-Gs4M4i2eq" alt="Ignatiuss J" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1oJWinWFvyHhY82m8W44uNm-Gs4M4i2eq=s1600'" class="absolute inset-0 w-full h-full object-cover object-top">
+                </div>
+              </div>
+              <div class="mt-6 text-center">
+                <p class="text-xs font-bold uppercase tracking-[.2em] text-accent mb-2">Profile</p>
+                <p class="font-display text-2xl md:text-3xl font-bold mb-1">Ignatiuss J</p>
+                <p class="text-zinc-600 dark:text-zinc-400">Full-Stack Developer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-24 border-y border-zinc-200 dark:border-zinc-800">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-[.38fr_.62fr] gap-10">
+          <div>
+            <p class="reveal text-xs font-bold uppercase tracking-[.2em] text-accent mb-3">About</p>
+            <h2 class="reveal d1 font-display text-4xl md:text-5xl font-extrabold">A problem solver<br>at the core.</h2>
+          </div>
+          <div class="reveal d2">
+            <p class="text-xl md:text-2xl leading-relaxed text-zinc-700 dark:text-zinc-300">
+              Computer Science Engineering graduate focused on building web applications with Java, JavaScript, React, and SQL.
+            </p>
+            <p class="mt-5 text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-2xl">
+              Familiar with front-end development, REST API integration, and backend development with Spring Boot. I enjoy applying core programming concepts to practical software problems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-12">
+          <p class="reveal text-xs font-bold uppercase tracking-[.2em] text-accent mb-3">Background</p>
+          <h2 class="reveal d1 font-display text-4xl md:text-5xl font-extrabold">Education</h2>
+        </div>
+
+        <div class="space-y-4">
+          <article class="reveal card grid md:grid-cols-[180px_1fr] gap-4 md:gap-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8">
+            <p class="text-sm font-bold text-accent">2022 — 2026</p>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">B.E. Computer Science and Engineering</h3>
+              <p class="text-zinc-500 dark:text-zinc-400">K. Ramakrishnan College of Technology, Trichy</p>
+              <p class="mt-3 text-sm font-semibold">CGPA: 7.2 / 10</p>
+            </div>
+          </article>
+          <article class="reveal d1 card grid md:grid-cols-[180px_1fr] gap-4 md:gap-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8">
+            <p class="text-sm font-bold text-accent">2021 — 2022</p>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">Higher Secondary Certificate</h3>
+              <p class="text-zinc-500 dark:text-zinc-400">Raj Vidhya Bhavan Matric Higher Secondary School, Thuraiyur</p>
+              <p class="mt-3 text-sm font-semibold">Percentage: 86.8%</p>
+            </div>
+          </article>
+          <article class="reveal d2 card grid md:grid-cols-[180px_1fr] gap-4 md:gap-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8">
+            <p class="text-sm font-bold text-accent">2019 — 2020</p>
+            <div>
+              <h3 class="font-display font-bold text-xl mb-2">SSLC</h3>
+              <p class="text-zinc-500 dark:text-zinc-400">Raj Vidhya Bhavan Matric Higher Secondary School, Thuraiyur</p>
+              <p class="mt-3 text-sm font-semibold">Percentage: 68.8%</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-24 bg-ink dark:bg-zinc-900 text-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="reveal text-xs font-bold uppercase tracking-[.2em] text-accent mb-3">Selected work</p>
+            <h2 class="reveal d1 font-display text-4xl md:text-5xl font-extrabold">Projects</h2>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <article class="reveal card border border-white/10 bg-white/[.04] rounded-2xl p-7 md:p-8">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <span class="text-xs font-bold uppercase tracking-widest text-accent">Web application</span>
+              <span class="text-xs text-zinc-500">Location mapping</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-4">Donor Notification with Location Mapping</h3>
+            <p class="text-zinc-400 leading-relaxed mb-6">
+              A web application that helps locate nearby blood donors during emergencies using map-based visualization and distance calculation.
+            </p>
+            <ul class="text-sm text-zinc-300 space-y-2 mb-7 list-disc list-inside">
+              <li>Integrated Leaflet.js for location tracking and visualization</li>
+              <li>Calculated distances to identify the nearest available donors</li>
+            </ul>
+            <div class="flex flex-wrap gap-2">
+              <span class="border border-white/10 bg-white/[.04] text-xs px-3 py-1.5 rounded-full">HTML</span>
+              <span class="border border-white/10 bg-white/[.04] text-xs px-3 py-1.5 rounded-full">CSS</span>
+              <span class="border border-white/10 bg-white/[.04] text-xs px-3 py-1.5 rounded-full">JavaScript</span>
+              <span class="border border-white/10 bg-white/[.04] text-xs px-3 py-1.5 rounded-full">Leaflet.js</span>
+            </div>
+          </article>
+
+          <article class="reveal d1 card border border-white/10 bg-white/[.04] rounded-2xl p-7 md:p-8">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <span class="text-xs font-bold uppercase tracking-widest text-accent">Deep learning</span>
+              <span class="text-xs text-zinc-500">Medical imaging</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-4">Lung Disease Prediction using Transfer Learning</h3>
+            <p class="text-zinc-400 leading-relaxed mb-6">
+              A CNN-based system using Xception to classify chest X-ray images across multiple lung conditions.
+            </p>
+            <ul class="text-sm text-zinc-300 space-y-2 mb-7 list-disc list-inside">
+              <li>Applied normalization, resizing, and noise reduction</li>
+              <li>Classified pneumonia, tuberculosis, and COVID-19</li>
+            </ul>
+            <div class="flex flex-wrap gap-2">
+              <span class="border border-white/10 bg-white/[.04] text-xs px-3 py-1.5 rounded-full">CNN</span>
+              <span class="border border-white/10 bg-white/[.04] text-xs px-3 py-1.5 rounded-full">Xception</span>
+              <span class="border border-white/10 bg-white/[.04] text-xs px-3 py-1.5 rounded-full">Transfer Learning</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-12">
+          <p class="reveal text-xs font-bold uppercase tracking-[.2em] text-accent mb-3">Capabilities</p>
+          <h2 class="reveal d1 font-display text-4xl md:text-5xl font-extrabold">Skills & certifications</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="reveal card bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-7">
+            <h3 class="font-display font-bold text-xl mb-6">Technical skills</h3>
+            <div class="space-y-5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Programming</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">Java</span>
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">JavaScript</span>
+ 
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Web</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">HTML</span>
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">CSS</span>
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">Bootstrap</span>
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">React</span>
+ 
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Backend & database</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">Spring Boot</span>
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">REST APIs</span>
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">SQL / MySQL</span>
+                  <span class="border border-zinc-200 dark:border-zinc-700 rounded-full px-3 py-1.5 text-sm">Data Structures & Algorithms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal d1 card bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-7">
+            <h3 class="font-display font-bold text-xl mb-6">Achievements</h3>
+            <div class="space-y-6">
+              <article>
+                <div class="flex gap-4">
+                  <span class="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-accent/10 text-accent font-bold">AZ</span>
+                  <div>
+                    <h4 class="font-bold">Microsoft Certified: Azure Fundamentals</h4>
+                    <p class="text-sm text-accent mb-2">AZ-900 — Microsoft</p>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400">Knowledge of cloud computing concepts, Azure services, and IaaS, PaaS, and SaaS deployment models.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="pt-6 border-t border-zinc-100 dark:border-zinc-800">
+                <div class="flex gap-4">
+                  <span class="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-accent/10 text-accent font-bold">NS</span>
+                  <div>
+                    <h4 class="font-bold">NSS Volunteer</h4>
+                    <p class="text-sm text-accent mb-2">2022 — 2024</p>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400">Contributed to community service initiatives and attended a 7-day NSS Special Camp under the National Service Scheme.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="pb-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="reveal relative overflow-hidden bg-accent rounded-3xl p-8 md:p-14 text-white">
+          <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full border-[50px] border-white/10"></div>
+          <div class="relative z-10 grid md:grid-cols-[1fr_auto] items-end gap-8">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[.2em] text-white/70 mb-4">Get in touch</p>
+              <h2 class="font-display text-4xl md:text-5xl font-extrabold leading-tight mb-5">Let's build something useful.</h2>
+              <p class="text-white/85 max-w-xl">Open to software development opportunities, collaborative projects, and entry-level roles.</p>
+            </div>
+            <div class="flex flex-col gap-3 min-w-72">
+              <a href="mailto:ignatiuss4629@gmail.com" class="bg-white text-ink font-semibold px-5 py-3.5 rounded-xl hover:bg-zinc-100 transition-colors">ignatiuss4629@gmail.com</a>
+              <a href="tel:+919566637834" class="border border-white/40 px-5 py-3.5 rounded-xl hover:bg-white/10 transition-colors">+91 95666 37834</a>
+              <div class="grid grid-cols-2 gap-3">
+                <a href="https://www.linkedin.com/in/ignatiuss-j-3a424a244" target="_blank" rel="noopener noreferrer" class="text-center border border-white/40 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">LinkedIn</a>
+                <a href="https://github.com/ignatiuss4629" target="_blank" rel="noopener noreferrer" class="text-center border border-white/40 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200 dark:border-zinc-800">
+    <div class="max-w-6xl mx-auto px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-500">
+      <p>© <span id="yr"></span> Ignatiuss J. All rights reserved.</p>
+      <p>Trichy, Tamil Nadu</p>
+    </div>
+  </footer>
+
+  <script>
+    function app() {
+      return {
+        dark: false,
+        mm: false,
+        sc: false,
+        scrollProgress: 0,
+        s: 'hero',
+
+        init() {
+          this.dark = localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          this.$watch('dark', value => localStorage.setItem('theme', value ? 'dark' : 'light'));
+
+          this.updateScrollProgress();
+          window.addEventListener('scroll', () => {
+            this.sc = window.scrollY > 20;
+            this.updateSection();
+            this.updateScrollProgress();
+          }, { passive: true });
+          window.addEventListener('resize', () => this.updateScrollProgress(), { passive: true });
+
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+              } else {
+                entry.target.classList.remove('in');
+              }
+            });
+          }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+          document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+          document.getElementById('yr').textContent = new Date().getFullYear();
+        },
+
+        updateScrollProgress() {
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          this.scrollProgress = maxScroll > 0
+            ? Math.min(100, (window.scrollY / maxScroll) * 100)
+            : 0;
+        },
+
+        updateSection() {
+          if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 60) {
+            this.s = 'contact';
+            return;
+          }
+          const ids = ['contact', 'skills', 'projects', 'education', 'about', 'hero'];
+          for (const id of ids) {
+            const element = document.getElementById(id);
+            if (element && window.scrollY >= element.offsetTop - 130) {
+              this.s = id;
+              return;
+            }
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
